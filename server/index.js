@@ -308,4 +308,8 @@ app.use((err, req, res, next) => {
   res.status(status).json({ error: status >= 500 ? 'Something went wrong. Please try again.' : err.message });
 });
 
-app.listen(PORT, () => console.log(`Jasmine C. running at http://localhost:${PORT}`));
+export default app;
+
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => console.log(`Jasmine C. is running → open http://localhost:${PORT} in your browser`));
+}

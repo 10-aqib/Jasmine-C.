@@ -1,4 +1,4 @@
-import { db } from './db.js';
+import { db, saveNow } from './db.js';
 import { fileURLToPath } from 'node:url';
 
 const U = (id) => `https://images.unsplash.com/photo-${id}`;
@@ -156,4 +156,5 @@ export function seed({ reset = false } = {}) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const reset = process.argv.includes('--reset');
   console.log(seed({ reset }) ? `Seeded ${PRODUCTS.length} products.` : 'Database already has products (use --reset).');
+  saveNow();
 }

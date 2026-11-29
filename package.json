@@ -1,16 +1,19 @@
 {
   "name": "jasmine-c",
   "version": "1.0.0",
-  "description": "Jasmine C. — women's clothing, shoes & accessories store (Pakistan)",
+  "description": "Jasmine C. \u2014 women's clothing, shoes & accessories store (Pakistan)",
   "main": "server/index.js",
   "type": "module",
   "scripts": {
-    "start": "node --no-warnings=ExperimentalWarning server/index.js",
-    "dev": "node --watch --no-warnings=ExperimentalWarning server/index.js",
-    "seed": "node --no-warnings=ExperimentalWarning server/seed.js --reset"
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed.js --reset"
   },
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "sql.js": "^1.12.0"
   }
 }

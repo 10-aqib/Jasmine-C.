@@ -1,15 +1,63 @@
-import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync } from 'node:fs';
+// SQLite via sql.js (pure WebAssembly): runs on any Node.js 18+ and on serverless hosts.
+import initSqlJs from 'sql.js';
+import { mkdirSync, readFileSync, writeFileSync, existsSync, renameSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
+const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const dbPath = process.env.DB_PATH || join(root, 'data', 'jasmine.db');
+const dbPath = process.env.DB_PATH || (process.env.VERCEL ? '/tmp/jasmine.db' : join(root, 'data', 'jasmine.db'));
 mkdirSync(dirname(dbPath), { recursive: true });
 
-export const db = new DatabaseSync(dbPath);
-db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+const SQL = await initSqlJs({ locateFile: (f) => require.resolve('sql.js/dist/' + f) });
+const raw = new SQL.Database(existsSync(dbPath) ? readFileSync(dbPath) : undefined);
 
+let inTx = false;
+let saveTimer = null;
+function persist() {
+  if (inTx) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 50);
+}
+function saveNow() {
+  clearTimeout(saveTimer);
+  const tmp = dbPath + '.tmp';
+  writeFileSync(tmp, Buffer.from(raw.export()));
+  renameSync(tmp, dbPath);
+}
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { try { saveNow(); } finally { process.exit(0); } });
+
+const norm = (params) => params.map((v) => (v === undefined ? null : typeof v === 'boolean' ? Number(v) : v));
+
+// Minimal synchronous API: db.exec(sql), db.prepare(sql).get/all/run(...params)
+export const db = {
+  exec(sql) { raw.exec(sql); persist(); },
+  prepare(sql) {
+    const query = (params) => {
+      const stmt = raw.prepare(sql);
+      try {
+        stmt.bind(norm(params));
+        const rows = [];
+        while (stmt.step()) rows.push(stmt.getAsObject());
+        return rows;
+      } finally { stmt.free(); }
+    };
+    return {
+      all: (...p) => query(p),
+      get: (...p) => query(p)[0],
+      run: (...p) => {
+        raw.run(sql, norm(p));
+        const changes = raw.getRowsModified();
+        const lastInsertRowid = raw.exec('SELECT last_insert_rowid() AS id')[0]?.values[0][0];
+        persist();
+        return { changes, lastInsertRowid };
+      },
+    };
+  },
+};
+
+db.exec('PRAGMA foreign_keys = ON;');
 db.exec(`
 CREATE TABLE IF NOT EXISTS products (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -99,13 +147,19 @@ export function parseProduct(row) {
 }
 
 export function transaction(fn) {
-  db.exec('BEGIN');
+  raw.exec('BEGIN');
+  inTx = true;
   try {
     const result = fn();
-    db.exec('COMMIT');
+    raw.exec('COMMIT');
     return result;
   } catch (err) {
-    db.exec('ROLLBACK');
+    raw.exec('ROLLBACK');
     throw err;
+  } finally {
+    inTx = false;
+    persist();
   }
 }
+
+export { saveNow };

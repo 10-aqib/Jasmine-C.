@@ -3,15 +3,20 @@
 Full-stack e-commerce site for **Jasmine C.**: eastern pret, formals & bridal, western wear, winter edit, shoes, bags, jewellery and accessories. Prices in PKR, real discounts, sale countdown, promo codes, Cash on Delivery / Bank Transfer / JazzCash / EasyPaisa checkout, order tracking and an admin panel.
 
 ## Stack
-- **Backend:** Node.js 22.13+ · Express · SQLite (built-in `node:sqlite`, no native build)
+- **Backend:** Node.js 18+ · Express · SQLite (sql.js / WebAssembly — no native build, works everywhere)
 - **Frontend:** HTML, CSS, vanilla JS modules (no build step)
 
 ## Run locally
+> The site needs its server. Opening `index.html` directly will not work.
+
+**Easiest:** install Node.js LTS from https://nodejs.org, then double-click **`start-windows.bat`** (Windows) or run **`./start-mac-linux.sh`** (Mac/Linux). The browser opens http://localhost:3000.
+
+**Manual:**
 ```bash
 npm install
 npm start
 ```
-Open http://localhost:3000. The database (`data/jasmine.db`) is created and seeded with 50 products on first start.
+Then open http://localhost:3000 on the same computer. The database (`data/jasmine.db`) is created and seeded with 50 products on first start.
 
 | Env var | Default | Purpose |
 |---|---|---|
@@ -34,7 +39,8 @@ Reset products & orders: `npm run seed`
 
 Promo codes: `JASMINE10` (10%), `WELCOME500` (Rs. 500 off over Rs. 4,000), `WINTER20` (20% off over Rs. 10,000).
 
-## Deploy
-Any Node host with a persistent disk (Render, Railway, Fly.io, a VPS). Set `ADMIN_KEY`, and point `DB_PATH` at the persistent volume. Serverless hosts (e.g. Vercel) are not suitable because SQLite needs a writable disk.
+## Deploy (get a public link)
+- **Render / Railway (recommended):** New Web Service → connect this repo → build `npm install`, start `npm start`. Add env `ADMIN_KEY`. Add a persistent disk and set `DB_PATH=/data/jasmine.db` so orders survive restarts.
+- **Vercel:** import the repo; `vercel.json` is included. Note: on Vercel the database lives in `/tmp`, so orders reset when the server sleeps — fine for a demo, use Render/Railway for real sales.
 
 Product photos are served from Unsplash. Replace them with your own via the admin panel (image URL field).
