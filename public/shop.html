@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop All — Jasmine C.</title>
+<meta name="description" content="Shop women's eastern pret, formals, western dresses, winter coats, heels, bags and jewellery at Jasmine C. Prices in PKR with nationwide delivery.">
+<meta name="theme-color" content="#2c3a2f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="page-shop">
+<a href="#main" class="sr-only">Skip to content</a>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow" id="shopEyebrow">Jasmine C. · Shop</div>
+      <h1 class="display" id="shopTitle">Shop all</h1>
+      <p id="shopSub">Every piece, every category. Prices in PKR with free delivery over Rs. 5,000.</p>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="shop-layout">
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div style="display:flex;justify-content:space-between;align-items:center" class="filter-mobile-head">
+          <span class="display" style="font-size:26px">Filters</span>
+          <button class="icon-btn" id="filtersClose" aria-label="Close filters"></button>
+        </div>
+        <div class="filter-group">
+          <h4>Category</h4>
+          <div class="filter-list" id="fCats"></div>
+        </div>
+        <div class="filter-group">
+          <h4>Offers</h4>
+          <div class="filter-list">
+            <label><input type="checkbox" id="fSale"> On sale</label>
+            <label><input type="checkbox" id="fNew"> New arrivals</label>
+            <label><input type="checkbox" id="fBest"> Best sellers</label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <h4>Size</h4>
+          <div class="opts" id="fSizes"></div>
+        </div>
+        <div class="filter-group">
+          <h4>Price (Rs.)</h4>
+          <div class="price-inputs">
+            <input type="number" id="fMin" placeholder="Min" min="0" inputmode="numeric" aria-label="Minimum price">
+            <span>–</span>
+            <input type="number" id="fMax" placeholder="Max" min="0" inputmode="numeric" aria-label="Maximum price">
+          </div>
+          <div class="filter-list" style="margin-top:10px" id="fPresets"></div>
+        </div>
+        <button class="btn btn--ghost btn--block" id="fReset" style="margin-top:20px"><span>Clear all</span><i>×</i></button>
+      </aside>
+
+      <section>
+        <div class="toolbar">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <button class="btn btn--ghost filter-toggle" id="filtersOpen"><span>Filters</span><i>+</i></button>
+            <span class="count" id="resultCount"></span>
+            <div class="active-filters" id="activeFilters"></div>
+          </div>
+          <select class="select" id="sort" aria-label="Sort products">
+            <option value="">Featured</option>
+            <option value="newest">Newest</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="discount">Biggest discount</option>
+            <option value="popular">Most popular</option>
+          </select>
+        </div>
+        <div class="grid" id="results"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<script type="module" src="/js/pages/shop.js"></script>
+</body>
+</html>

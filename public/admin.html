@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Jasmine C.</title>
+<meta name="description" content="Store administration.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2c3a2f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="page-admin">
+<a href="#main" class="sr-only">Skip to content</a>
+<main id="main">
+  <section class="page-hero" style="padding:40px 0 30px"><div class="wrap"><div class="eyebrow">Store admin</div><h1 class="display" style="font-size:clamp(44px,6vw,72px)">Dashboard</h1></div></section>
+  <section class="section" style="padding-top:30px">
+    <div class="wrap" id="adminRoot">
+      <form class="card" id="loginForm" style="max-width:420px">
+        <div class="field"><label for="akey">Admin key</label><input id="akey" type="password" autocomplete="current-password" required></div>
+        <button class="btn" style="margin-top:14px"><span>Sign in</span><i>›</i></button>
+        <div class="form-msg err" id="loginMsg"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<script type="module" src="/js/pages/admin.js"></script>
+</body>
+</html>

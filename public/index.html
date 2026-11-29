@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine C. — Women's Clothing, Shoes & Accessories in Pakistan</title>
+<meta name="description" content="Shop Jasmine C. for eastern pret, formals, western wear, heels, bags and jewellery. Free delivery over Rs. 5,000 across Pakistan with Cash on Delivery.">
+<meta name="theme-color" content="#2c3a2f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="page-home">
+<a href="#main" class="sr-only">Skip to content</a>
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" aria-label="Featured collection">
+    <div class="hero-main">
+      <div class="hero-copy">
+        <h1 class="display hero-title"><span class="line"><span>Quiet</span></span><span class="line"><span>Grace</span></span></h1>
+        <p>Honest fabrics, soft silhouettes and pieces made to be worn — delivered to your door anywhere in Pakistan in days, not weeks.</p>
+        <a href="/shop" class="btn btn--light"><span>Shop now</span><i>›</i></a>
+        <div class="hero-proof">
+          <div class="avatars">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=80&h=80&q=70&auto=format&fit=crop&crop=faces" alt="">
+            <img src="https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=80&h=80&q=70&auto=format&fit=crop&crop=faces" alt="">
+            <img src="https://images.unsplash.com/photo-1621184455862-c163dfb30e0f?w=80&h=80&q=70&auto=format&fit=crop&crop=faces" alt="">
+          </div>
+          <div><strong>40K+</strong><span>Happy customers</span></div>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <div class="hero-frame" id="heroFrame"></div>
+      </div>
+    </div>
+    <aside class="hero-side">
+      <div class="thumbs" id="heroThumbs" role="tablist" aria-label="Featured pieces"></div>
+      <div class="hero-counter" id="heroCounter"></div>
+    </aside>
+    <div class="hero-tag" id="heroTag"></div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Free delivery over Rs. 5,000</span><span>Cash on delivery nationwide</span><span>Winter sale — up to 50% off</span><span>7-day easy exchange</span><span>Code JASMINE10 for 10% off</span><span>New arrivals every Friday</span>
+      <span>Free delivery over Rs. 5,000</span><span>Cash on delivery nationwide</span><span>Winter sale — up to 50% off</span><span>7-day easy exchange</span><span>Code JASMINE10 for 10% off</span><span>New arrivals every Friday</span>
+    </div>
+  </div>
+
+  <!-- Latest arrivals -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="display h-lg">Discover our latest<br>arrivals today</h2>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <div class="carousel-nav"><button class="round-btn" id="arrPrev" aria-label="Previous"></button><button class="round-btn" id="arrNext" aria-label="Next"></button></div>
+          <a href="/shop?new=1" class="btn"><span>Shop new arrivals</span><i>›</i></a>
+        </div>
+      </div>
+      <div class="carousel">
+        <div class="carousel-track" id="arrivals"></div>
+        <div class="progress"><i id="arrProgress"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category chips -->
+  <div class="marquee chips">
+    <div class="marquee-track" id="chips"></div>
+  </div>
+
+  <!-- Explore / best sellers -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="display h-lg">Explore pieces<br>everyone loves most</h2>
+        <a href="/shop?best=1" class="btn"><span>View all</span><i>›</i></a>
+      </div>
+      <div class="explore reveal" id="explore"></div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="display h-lg">Shop by<br>category</h2>
+        <p>From everyday lawn to bridal couture — plus the shoes, bags and jewellery to finish the look.</p>
+      </div>
+      <div class="cat-grid reveal-stagger" id="cats"></div>
+    </div>
+  </section>
+
+  <!-- Sale -->
+  <section class="section sale-band" id="sale">
+    <div class="wrap sale-inner">
+      <h2 class="display sale-big reveal">Winter<br>sale <em>50%</em></h2>
+      <div class="reveal">
+        <div class="eyebrow" style="color:rgba(236,232,224,.7)">Ends soon · while stocks last</div>
+        <p style="margin:14px 0 0;color:rgba(236,232,224,.8);max-width:420px">Up to 50% off coats, formals, heels and more. Stack it with code <b>WINTER20</b> for an extra 20% off orders above Rs. 10,000.</p>
+        <div class="countdown" id="countdown" aria-live="off"></div>
+        <a href="/shop?sale=1" class="btn btn--light"><span>Shop the sale</span><i>›</i></a>
+        <span class="code-pill">Extra off: <b>WINTER20</b></span>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:clamp(48px,6vw,80px)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="display h-lg">Biggest<br>markdowns</h2>
+        <a href="/shop?sale=1&sort=discount" class="btn btn--ghost"><span>See all deals</span><i>›</i></a>
+      </div>
+      <div class="grid grid--4" id="deals"></div>
+    </div>
+  </section>
+
+  <!-- Made to be worn -->
+  <section class="lived" id="lived" aria-label="Made to be worn">
+    <div class="lived-sticky">
+      <div class="lived-media"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=2000&q=75&auto=format&fit=crop" alt="Jasmine C. boutique rails" loading="lazy"></div>
+      <h2 class="display lived-text"><span>Made</span><span>to be</span><span>worn in</span></h2>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal" style="justify-content:center;text-align:center">
+        <h2 class="display h-lg">Loved pieces, trusted<br>by happy women</h2>
+      </div>
+      <div class="testi-grid reveal-stagger">
+        <figure class="testi">
+          <div class="testi-top"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=120&h=120&q=70&auto=format&fit=crop&crop=faces" alt="Ayesha K."><span>&nbsp;</span></div>
+          <div class="stars">★★★★★</div>
+          <blockquote>“My Noor lawn suit arrived in Lahore in two days. The embroidery is even prettier in person — I've already ordered it in mint.”</blockquote>
+          <footer><b>Ayesha K.</b><span>Architect, Lahore</span></footer>
+        </figure>
+        <figure class="testi">
+          <div class="testi-top"><img src="https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=120&h=120&q=70&auto=format&fit=crop&crop=faces" alt="Mahnoor S."><span>&nbsp;</span></div>
+          <div class="stars">★★★★★</div>
+          <blockquote>“Paid cash on delivery, the packaging felt like a gift and the size guide was spot on. Easiest online shopping I've done.”</blockquote>
+          <footer><b>Mahnoor S.</b><span>Doctor, Karachi</span></footer>
+        </figure>
+        <figure class="testi">
+          <div class="testi-top"><img src="https://images.unsplash.com/photo-1621184455862-c163dfb30e0f?w=120&h=120&q=70&auto=format&fit=crop&crop=faces" alt="Hira A."><span>&nbsp;</span></div>
+          <div class="stars">★★★★★</div>
+          <blockquote>“Wore the Laal gown to my cousin's walima and got asked where it was from all night. Exchange for a smaller size took one call.”</blockquote>
+          <footer><b>Hira A.</b><span>Banker, Islamabad</span></footer>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" aria-label="Shop the edit">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=2000&q=75&auto=format&fit=crop" alt="" loading="lazy" id="ctaImg">
+    <div class="cta-card reveal">
+      <h2 class="display h-md">Own less, choose better,<br>love it longer</h2>
+      <p>Fewer, better pieces. Every Jasmine C. design is cut in small batches from fabrics chosen to last season after season.</p>
+      <div class="row">
+        <span class="mono" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">The considered wardrobe</span>
+        <a href="/shop?best=1" class="btn"><span>Shop the edit</span><i>›</i></a>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="/js/pages/home.js"></script>
+</body>
+</html>

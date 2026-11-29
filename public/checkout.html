@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — Jasmine C.</title>
+<meta name="description" content="Secure checkout at Jasmine C. Pay with Cash on Delivery, JazzCash, EasyPaisa or Bank Transfer.">
+<meta name="theme-color" content="#2c3a2f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="page-checkout">
+<a href="#main" class="sr-only">Skip to content</a>
+<main id="main">
+  <div class="wrap" id="checkoutRoot">
+    <nav class="crumbs"><a href="/">Home</a> / <a href="#" id="crumbBag">Bag</a> / <span style="color:var(--ink)">Checkout</span></nav>
+    <div class="checkout">
+      <form id="coForm" novalidate>
+        <div class="co-block">
+          <h2>Contact <span>01</span></h2>
+          <div class="form-grid">
+            <div class="field full"><label for="fullname">Full name *</label><input id="fullname" name="fullname" autocomplete="name" required><div class="err-msg">Please enter your full name.</div></div>
+            <div class="field"><label for="phone">Mobile number *</label><input id="phone" name="phone" type="tel" placeholder="03XX XXXXXXX" autocomplete="tel" required><div class="err-msg">Enter a valid Pakistani mobile number.</div></div>
+            <div class="field"><label for="email">Email (for receipt)</label><input id="email" name="email" type="email" autocomplete="email"><div class="err-msg">Enter a valid email.</div></div>
+          </div>
+        </div>
+        <div class="co-block">
+          <h2>Delivery <span>02</span></h2>
+          <div class="form-grid">
+            <div class="field"><label for="city">City *</label><select id="city" name="city" required><option value="">Select city</option></select><div class="err-msg">Please select your city.</div></div>
+            <div class="field"><label for="postal">Postal code</label><input id="postal" name="postal" inputmode="numeric" autocomplete="postal-code"></div>
+            <div class="field full"><label for="address">Complete address *</label><input id="address" name="address" placeholder="House #, street, block / sector, area" autocomplete="street-address" required><div class="err-msg">Please enter your complete address.</div></div>
+            <div class="field full"><label for="notes">Order notes</label><textarea id="notes" name="notes" placeholder="Landmark, delivery timing, gift message…" style="min-height:80px"></textarea></div>
+          </div>
+        </div>
+        <div class="co-block">
+          <h2>Payment <span>03</span></h2>
+          <div class="pay-opts" id="payOpts"></div>
+        </div>
+        <button class="btn btn--block" id="placeBtn" type="submit"><span id="placeLabel">Place order</span><i>›</i></button>
+        <div class="form-msg err" id="coMsg" role="alert"></div>
+        <p class="muted" style="font-size:12px;margin-top:10px">By placing your order you agree to our 7-day exchange policy. You'll get a confirmation call/SMS before dispatch.</p>
+      </form>
+
+      <aside class="summary" aria-label="Order summary">
+        <h2 class="display" style="font-size:26px;margin:0 0 6px">Order summary</h2>
+        <div id="sumItems"></div>
+        <form class="promo-form" id="promoForm">
+          <input id="promoInput" placeholder="Promo code" aria-label="Promo code">
+          <button>Apply</button>
+        </form>
+        <div class="promo-hint">Try <button type="button" data-code="JASMINE10">JASMINE10</button>, <button type="button" data-code="WELCOME500">WELCOME500</button> or <button type="button" data-code="WINTER20">WINTER20</button></div>
+        <div class="form-msg" id="promoMsg"></div>
+        <div id="sumTotals"></div>
+      </aside>
+    </div>
+  </div>
+</main>
+<script type="module" src="/js/pages/checkout.js"></script>
+</body>
+</html>

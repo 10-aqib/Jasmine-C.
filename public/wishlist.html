@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wishlist — Jasmine C.</title>
+<meta name="description" content="Your saved pieces at Jasmine C.">
+<meta name="theme-color" content="#2c3a2f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="page-wishlist">
+<a href="#main" class="sr-only">Skip to content</a>
+<main id="main">
+  <section class="page-hero"><div class="wrap"><div class="eyebrow">Saved for later</div><h1 class="display">Wishlist</h1><p>Pieces you've fallen for. Saved on this device.</p></div></section>
+  <section class="section" style="padding-top:50px"><div class="wrap"><div class="grid grid--4" id="wishGrid"></div></div></section>
+</main>
+<script type="module">
+  import { $, api, wishlist, productCard, skeletons } from '/js/app.js';
+  const grid = $('#wishGrid');
+  async function render() {
+    if (!wishlist.ids.length) {
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="display">No saved pieces yet</div><p>Tap the heart on any product to save it here.</p><a href="/shop" class="btn"><span>Explore the shop</span><i>›</i></a></div>';
+      return;
+    }
+    grid.innerHTML = skeletons(Math.min(4, wishlist.ids.length));
+    const items = await api('/products?ids=' + wishlist.ids.join(','));
+    grid.innerHTML = items.map((p) => productCard(p, { showCat: true })).join('');
+  }
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-wish]')) setTimeout(render, 0); });
+  render();
+</script>
+</body>
+</html>

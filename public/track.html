@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Your Order — Jasmine C.</title>
+<meta name="description" content="Track your Jasmine C. order status with your order number and phone number.">
+<meta name="theme-color" content="#2c3a2f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="page-track">
+<a href="#main" class="sr-only">Skip to content</a>
+<main id="main">
+  <section class="page-hero"><div class="wrap"><div class="eyebrow">Orders</div><h1 class="display">Track order</h1><p>Enter the order number from your confirmation and the mobile number used at checkout.</p></div></section>
+  <section class="section" style="padding-top:50px">
+    <div class="wrap" style="max-width:880px">
+      <form class="card form-grid" id="trackForm" novalidate>
+        <div class="field"><label for="tOrder">Order number</label><input id="tOrder" name="order" placeholder="JC-XXXXXXXXX" required></div>
+        <div class="field"><label for="tPhone">Mobile number</label><input id="tPhone" name="phone" type="tel" placeholder="03XX XXXXXXX" required></div>
+        <div class="full"><button class="btn"><span>Track</span><i>›</i></button><div class="form-msg err" id="tMsg"></div></div>
+      </form>
+      <div id="tResult" style="margin-top:28px"></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="/js/pages/track.js"></script>
+</body>
+</html>
